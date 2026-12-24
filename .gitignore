@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+/.cache/
+/standalone/
+
+# The static HTML, CSS, wordmark and baked terrain are also editable source.
+!/dist/
+!/dist/**

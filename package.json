@@ -1,0 +1,14 @@
+{
+  "name": "jiuzhaigou-flight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞越九寨沟 · 四季漫游",
+  "scripts": {
+    "build": "node tools/sign.mjs && esbuild src/app.js --bundle --minify --format=iife --target=es2020 --outfile=dist/app.js && esbuild src/worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/render.js",
+    "check": "node tools/check.mjs",
+    "standalone": "node tools/standalone.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.9" }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0c282b">
+ <title>场景与素材来源 · 飞越九寨沟</title>
+ <link rel="icon" href="favicon.svg" type="image/svg+xml">
+ <style>
+ @font-face{font-family:Valley;src:url('assets/sans.woff2') format('woff2');font-weight:300 800;font-display:swap}
+ @font-face{font-family:Mountain;src:url('assets/serif.woff2') format('woff2');font-weight:400 800;font-display:swap}
+ *{box-sizing:border-box}
+ body{color:#eaf7f6;background:#0c2529;font:400 1rem/1.92 Valley,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;color-scheme:dark}
+ header{background:linear-gradient(to bottom,#001d29aa,transparent 25%,#0c2529 100%),url('assets/cover.jpg') center 54%/cover;min-height:clamp(280px,41vh,420px);display:flex;align-items:stretch}
+ header>div,main{width:min(760px,88%);margin:auto}header>div{margin:0 auto;display:flex;flex-direction:column;justify-content:space-between}
+ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;font-size:.94rem}
+ strong{letter-spacing:.18em;font:660 1.4rem Mountain,serif;display:flex;align-items:center;gap:12px;text-shadow:0 2px 12px #00171d}
+ img{width:46px}
+ h1{font-size:clamp(1.7rem,4.9vw,2.6rem);letter-spacing:.075em;line-height:1.3;margin:1rem 0 .65rem}
+ h2{font-size:1.25rem;font-weight:600;letter-spacing:.05em;margin:0 0 .5rem;color:#fff}
+ section{border-top:1px solid #defff829;margin-top:1.65rem;padding-top:1.45rem}
+ main{padding-bottom:4rem}
+ p{margin:.5rem 0 1rem;color:#c6dcda}
+ a{color:#ffe2ab;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:#ffe2ab8a}
+ a:hover,a:focus{color:white;text-decoration-color:currentColor}
+ nav a{padding:.46em 1.1em;border-radius:28px;border:1px solid #fff7;color:white;text-decoration:none;background:#0e272d90}
+ nav a:hover{background:#153c43d9}
+ .notice, .aux{font-size:.875rem;color:#adc5c6;line-height:1.7;overflow-wrap:anywhere}
+ .links{display:flex;gap:4px 1.3rem;flex-wrap:wrap}
+ code{font:inherit;white-space:nowrap}
+ </style>
+</head>
+<body>
+ <header><div>
+ <nav><strong><img src="mark.svg" alt=""><img style="width:126px" src="wordmark.svg" alt="九寨沟"></strong><a id="back" href="./">返回飞行</a></nav>
+ <h1>场景与素材来源</h1>
+ </div></header>
+ <main>
+ <p>从游客检票入口的门前广场起飞，按 G 穿过一层候车厅，或打开“入口机位”选择“沿坡上楼”。按 B 可以换到双层车站、车道汇流口和临溪公路等机位。沿山谷飞过树正群海，再转入则查洼沟就能到达长海。选择五花海，从林梢俯冲到水面，还能看见浅滩下的沉木。</p>
+ <section>
+ <h2>建模范围</h2>
+ <p>山体按公开高程数据重建，湖岸线、部分步道和公路参考公开地图。水面标高、滩面与河道经过局部调整，植被、钙华台阶、瀑布、栈道和沉木由程序生成。四季、积雪与天气由场景模拟。</p>
+ <p>沟口的双层游客中心根据实景照片和航拍画面建模。弧形雨棚下是一层检票与候车通道，右侧坡道通往二层平台。两层发车环道和临溪公路按画面需要调整了曲率、标线和路宽，站内车辆为静态模型。</p>
+ <p>场景覆盖沟口、树正沟、日则沟与则查洼沟的部分区域。飞行路线为观景而设计，海拔和方位仅供体验，请勿用于实地导航。</p>
+ <div class="links"><a href="https://www.jiuzhai.com/about/scenic-spot">九寨沟管理局 · 景点资料</a><a href="https://www.jiuzhai.com/intelligent-service/way-of-play">景区游览线路</a><a href="https://www.jiuzhai.com/news/scenic-news/7283-9-28">沟口游客中心</a></div>
+ </section>
+ <section>
+ <h2>地形与地图</h2>
+ <p>高程取自约 30 米网格的 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>。山谷按距离选择不同精度的网格，湖岸细节由插值和建模补充。可下载以下四块原始高程数据。</p>
+ <div class="links"><a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E103_00_DEM/Copernicus_DSM_COG_10_N33_00_E103_00_DEM.tif">N33 E103</a>
+ <a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E104_00_DEM/Copernicus_DSM_COG_10_N33_00_E104_00_DEM.tif">N33 E104</a>
+ <a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E103_00_DEM/Copernicus_DSM_COG_10_N32_00_E103_00_DEM.tif">N32 E103</a>
+ <a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E104_00_DEM/Copernicus_DSM_COG_10_N32_00_E104_00_DEM.tif">N32 E104</a></div>
+ <p class="notice" lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA&#59; all rights reserved. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">License</a></p>
+ <p>湖岸、步道和公路数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。从五个地图选区提取线段，合并环线并平滑、简化。处理后的矢量数据按照 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。</p>
+ <div class="links"><a href="https://api.openstreetmap.org/api/0.6/map.json?bbox=103.848,33.126,103.919,33.190">日则沟与诺日朗</a><a href="https://api.openstreetmap.org/api/0.6/map.json?bbox=103.870,33.182,103.910,33.235">树正沟</a><a href="https://api.openstreetmap.org/api/0.6/map.json?bbox=103.882,33.232,103.940,33.275">沟口</a><a href="https://api.openstreetmap.org/api/0.6/map.json?bbox=103.879,33.012,104.012,33.115">长海一带</a><a href="https://api.openstreetmap.org/api/0.6/map.json?bbox=103.897,33.105,103.963,33.167">则查洼沟北段</a></div>
+  <a href="assets/valley.json" download="jiuzhaigou-valley.json">下载湖岸、步道和公路数据（JSON）</a>
+ <p class="aux">坐标以米为单位。原点位于东经 103.8788°、北纬 33.1612°。<code>x = (经度 − 103.8788) × 93258</code>，<code>z = (33.1612 − 纬度) × 110917</code>。地理数据于 2026 年 12 月获取。</p>
+ </section>
+ <section>
+ <h2>天空与地表</h2>
+ <p>天空光照图和地表纹理经裁剪、调色与压缩使用，来自 <a href="https://polyhaven.com/license">Poly Haven · CC0</a>。天空图只用作光照与云层素材。预览图由本场景实时渲染得到。</p>
+ <div class="links" lang="en">
+ <a href="https://polyhaven.com/a/golden_gate_hills">Golden Gate Hills</a>
+ <a href="https://polyhaven.com/a/kloppenheim_01_puresky">Kloppenheim 01 Pure Sky</a>
+ <a href="https://polyhaven.com/a/hilly_terrain_01_puresky">Hilly Terrain 01 Pure Sky</a>
+ <a href="https://polyhaven.com/a/aerial_grass_rock">Aerial Grass Rock</a>
+ <a href="https://polyhaven.com/a/aerial_rocks_02">Aerial Rocks 02</a>
+ <a href="https://polyhaven.com/a/gray_rocks">Gray Rocks</a>
+ <a href="https://polyhaven.com/a/mossy_rock">Mossy Rock</a>
+ <a href="https://polyhaven.com/a/rocky_terrain_02">Rocky Terrain 02</a>
+ <a href="https://polyhaven.com/a/forest_floor">Forest Floor</a>
+ <a href="https://polyhaven.com/a/bark_brown_02">Bark Brown 02</a>
+ </div>
+ </section>
+ <section>
+ <h2>配乐与环境音</h2>
+ <p>六段《航拍中国》原声配乐由项目方提供，作曲为王备。播放顺序为 Intro、01、02-2、02-6、02-9、结尾钢琴，之后从头循环。音乐权利归相关权利人所有。风声、水流与鸟鸣由浏览器合成，可在飞行指南里单独开关。</p>
+ </section>
+ <section>
+ <h2>渲染与字体</h2>
+ <p>使用 Three.js 和 WebGL 2 绘制三维场景。缺少硬件加速时，可在支持的浏览器中使用 WebAssembly 轻量渲染。界面上的九寨沟字样与屋顶立体招牌由同一组手工描绘的轮廓生成。</p>
+ <div class="links" lang="en">
+ <a href="assets/THREE-LICENSE.txt">Three.js · MIT</a>
+ <a href="assets/OFL.txt">Noto Sans SC · OFL 1.1</a>
+ <a href="assets/OFLSerif.txt">Noto Serif SC · OFL 1.1</a>
+ <a href="wordmark.svg">九寨沟 · 招牌轮廓</a>
+ </div>
+ </section>
+ </main>
+</body>
+</html>

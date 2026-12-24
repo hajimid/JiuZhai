@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+ <title>飞越九寨沟 · 四季漫游</title>
+ <meta name="theme-color" content="#11383d">
+ <meta name="description" content="从九寨沟游客检票入口起飞，穿行双层车站，飞越彩林、海子与瀑布。键盘与触屏均可探索十处景观、四季和六种天气光照。">
+ <meta property="og:title" content="飞越九寨沟 · 四季漫游">
+ <meta property="og:description" content="从雪峰到海子，在四川九寨沟的四季间自由飞行。">
+ <meta property="og:image" content="https://jiuzhaigou-flight.candycoral16.chatgpt.site/assets/cover.jpg">
+ <link rel="icon" type="image/svg+xml" href="favicon.svg">
+ <link rel="preload" as="image" href="assets/cover.jpg">
+ <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
+ <link rel="stylesheet" href="style.css">
+ <script src="app.js" defer></script>
+</head>
+<body>
+<main id="app">
+ <audio id="musicPlayer" preload="none" playsinline></audio>
+ <div id="poster"></div>
+ <canvas id="stage" tabindex="0" aria-label="九寨沟三维飞行场景。按 W 前进，方向键转向和俯仰，按 G 自动飞行，问号键查看操作。"></canvas>
+ <div id="shade"></div>
+ <div id="ui">
+  <header>
+   <div class="brand"><img src="mark.svg" alt=""><div><img class="brandName" src="wordmark.svg" alt="九寨沟"><div class="brandEN" lang="en">JIUZHAIGOU</div></div></div>
+   <div id="compass" aria-hidden="true"><div class="ruler"><div id="tape"></div></div><div class="triangle"></div><span id="direction">158°</span></div>
+   <nav class="tools" aria-label="飞行工具">
+    <button data-ico="music" id="audio" aria-keyshortcuts="N" aria-pressed="false" aria-label="播放音乐" data-hint="播放音乐 · N"></button>
+    <button data-ico="camera" id="shoot" aria-label="保存照片" data-hint="保存照片 · P"></button>
+    <button data-ico="fullscreen" id="full" aria-label="进入全屏" data-hint="全屏 · F"></button>
+    <button data-ico="help" id="help" aria-label="操作指南" data-hint="操作指南 · ?" aria-haspopup="dialog"></button>
+   </nav>
+  </header>
+  <section id="flightMap" aria-label="实时飞行地图" hidden>
+   <div class="mapBar">
+    <strong>实时地图</strong>
+    <button id="mapFollow" aria-pressed="true" aria-label="跟随当前位置"><span data-ico="locate"></span>跟随</button>
+    <button id="mapAll" aria-pressed="false" aria-label="全谷总览">全谷</button>
+   </div>
+   <div class="chart">
+    <canvas id="mapCanvas" role="img" aria-label="小地图，上方为北"></canvas>
+    <div class="chartZoom">
+     <button data-ico="plus" id="mapIn" aria-label="放大地图"></button>
+     <button data-ico="minus" id="mapOut" aria-label="缩小地图"></button>
+    </div>
+   </div>
+   <button id="mapSwitch" aria-label="展开实时地图" aria-expanded="false" aria-keyshortcuts="M" aria-controls="mapCanvas"><span><b>M</b><i data-ico="expand"></i></span></button>
+  </section>
+  <section id="hud" aria-label="当前位置">
+   <div class="where"><span data-ico="pin"></span><span>四川 · 阿坝</span><i></i><span id="area">沟口</span></div>
+   <h1 id="name">游客检票入口</h1>
+   <div class="stats" aria-label="飞行数据">
+    <div data-hint="海拔" aria-label="海拔"><span data-ico="altitude"></span><strong id="alt">2,005</strong><span>m</span></div>
+    <i></i>
+    <div data-hint="按住 I 加速 · O 慢飞" aria-label="速度"><span data-ico="speed"></span><strong id="speed">0</strong><span>km/h</span></div><span id="pace" hidden></span>
+   </div>
+  </section>
+  <div id="center">
+   <div id="controls">
+    <button id="fly" aria-pressed="false" data-hint="自动飞行 · G"><span data-ico="play"></span><span id="action">自动飞行</span></button>
+    <button class="glass" id="spots" aria-haspopup="dialog" aria-expanded="false"><span data-ico="map"></span><span>切换景点</span></button>
+   </div>
+   <div id="shortcuts"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>↑</kbd><kbd>↓</kbd> 俯仰</span><span><kbd>Q</kbd><kbd>E</kbd> 升降</span></div>
+  </div>
+  <section class="glass" id="climate" aria-label="季节与天气">
+   <div id="seasons" role="group" aria-label="季节" aria-keyshortcuts="- ="></div>
+   <div id="weather" role="group" aria-label="天气" aria-keyshortcuts="[ ]"></div>
+  </section>
+  <button class="glass" id="conditions" aria-label="季节与天气" aria-expanded="false"></button>
+  <section id="stationPicker" aria-label="游客检票入口机位" hidden>
+   <button id="stationToggle" class="glass" aria-controls="stationList" aria-expanded="false" aria-label="入口机位" aria-keyshortcuts="B" data-hint="切换入口机位 · B">
+    <span data-ico="layers"></span><span id="stationText">入口机位</span><kbd>B</kbd><span data-ico="down"></span>
+   </button>
+   <div class="glass" id="stationList" role="group" aria-label="选择入口机位" hidden></div>
+  </section>
+  <div id="touch" aria-label="触屏飞行">
+    <div id="pad" role="group" aria-label="拖动摇杆飞行"><div id="thumb"></div></div>
+    <div id="lift"><button data-ico="plus" id="rise" aria-label="升高"></button><button data-ico="minus" id="descend" aria-label="降低"></button></div>
+  </div>
+  <div id="autoStatus"><span data-ico="plane"></span><span>自动飞行中</span><span class="take">操控即可接管</span></div>
+  <button id="attribution" aria-label="地理数据和素材来源">© OpenStreetMap · Copernicus DEM</button>
+ </div>
+ <button id="showUI" class="glass" data-ico="eye" aria-label="显示界面"></button>
+ <div id="loading" role="status"><span id="loadingText">正在载入山谷</span><span id="percent">0%</span><div class="bar"><i></i></div></div>
+ <div id="fade"></div><div id="flash"></div>
+ <div id="toast" class="glass" role="status" aria-live="polite"></div>
+ <div id="safety" hidden>
+   <div class="glass"><h2>三维场景暂时无法启动</h2><p id="err"></p><button id="retry">重新载入</button></div>
+ </div>
+ <dialog id="gallery" aria-labelledby="galleryTitle" class="panel">
+   <div class="panelHeading"><h2 id="galleryTitle">切换景点</h2>
+    <div id="perspective" role="group" aria-label="起飞视角"><button data-vantage="0">经典</button><button data-vantage="1">近景</button></div>
+    <button class="dismiss" data-ico="close" aria-label="关闭"></button></div>
+   <div id="places"></div>
+ </dialog>
+ <dialog id="guide" class="panel" aria-labelledby="guideTitle">
+   <div class="panelHeading"><h2 id="guideTitle">飞行指南</h2><button class="dismiss" data-ico="close" aria-label="关闭"></button></div>
+   <div class="tabs" role="tablist" aria-label="飞行说明">
+    <button role="tab" data-panel="manual" aria-selected="true">操作</button>
+    <button role="tab" data-panel="settings" aria-selected="false">画面</button>
+    <button role="tab" data-panel="sounds" aria-selected="false">声音</button>
+    <button role="tab" data-panel="credits" aria-selected="false">关于</button>
+   </div>
+   <div id="manual" role="tabpanel">
+    <p>按住 <kbd>W</kbd> 前飞，按 <kbd>↓</kbd> 俯冲。松手后逐渐悬停，空格刹停。</p>
+    <div id="keys">
+     <div><span>前进与后退</span><span><kbd>W</kbd><kbd>S</kbd></span></div>
+     <div><span>左右平移</span><span><kbd>A</kbd><kbd>D</kbd></span></div>
+     <div><span>抬头与低头</span><span><kbd>↑</kbd><kbd>↓</kbd></span></div>
+     <div><span>左右转向</span><span><kbd>←</kbd><kbd>→</kbd></span></div>
+     <div><span>下降与上升</span><span><kbd>Q</kbd><kbd>E</kbd></span></div>
+     <div><span>左右倾斜</span><span><kbd>Z</kbd><kbd>X</kbd></span></div>
+     <div><span>加速与慢飞</span><span><kbd>I</kbd><kbd>O</kbd></span></div>
+     <div><span>刹停</span><span><kbd>空格</kbd></span></div>
+     <div><span>切换季节</span><span><kbd>-</kbd><kbd>=</kbd></span></div>
+     <div><span>切换天气</span><span><kbd>[</kbd><kbd>]</kbd></span></div>
+     <div><span>地图大小</span><kbd>M</kbd></div>
+     <div><span>播放与暂停音乐</span><kbd>N</kbd></div>
+     <div><span>自动飞行</span><kbd>G</kbd></div>
+     <div><span>重置视角</span><kbd>R</kbd></div>
+     <div><span>保存照片</span><kbd>P</kbd></div>
+     <div><span>隐藏界面</span><kbd>H</kbd></div>
+     <div><span>切换入口机位</span><kbd>B</kbd></div>
+     <div><span>经典与近景</span><kbd>V</kbd></div>
+     <div><span>全屏</span><kbd>F</kbd></div>
+    </div>
+    <p>从门前广场按 G 穿过一层候车厅。点“入口机位”可改选“沿坡上楼”，沿右侧坡道飞上二层平台。按 B 可轮换十个机位，包括发车环道、车道汇流口和临溪公路。</p>
+    <p>数字键 1 至 9 和 0 可按顺序切换十个景点，0 为游客检票入口。按 V 切换同一景点的两个起飞位置。</p>
+    <p>按 M 切换地图大小，飞行不暂停。上方为北，箭头指示镜头朝向。用滚轮或双指缩放大地图，点“跟随”回到当前位置。</p>
+    <p>拖动画面转向，滚轮调整速度。触屏用左摇杆移动，右侧加减键升降。自动飞行时随时可以手动接管。</p>
+    <button id="reset"><span data-ico="reset"></span>回到当前景点起飞点</button>
+   </div>
+   <div id="settings" role="tabpanel" hidden>
+    <h3>渲染画质</h3>
+    <div id="quality" role="group" aria-label="渲染画质"><button data-q="auto">自动</button><button data-q="0">流畅</button><button data-q="1">均衡</button><button data-q="2">高清</button><button data-q="3">超清</button></div>
+    <p id="qualityDetail"></p>
+    <div class="setting"><label for="cruise">飞行速度</label><output for="cruise" id="multiplier">1.0 ×</output></div>
+    <input id="cruise" type="range" min="0.4" max="2" step=".1" value="1">
+    <div class="setting turn-setting"><label for="panSpeed">方向键灵敏度</label><output for="panSpeed" id="turnLabel">1.0 ×</output></div>
+    <input id="panSpeed" type="range" min="0.3" max="1.6" step=".1" value="1">
+    <p>方向键随飞行速度平缓转动。按住 O 可慢速运镜，按住 I 可临时加速。也可以单独调节方向键灵敏度。</p>
+    <button id="hideUI"><span data-ico="eye"></span>隐藏飞行界面</button>
+   </div>
+   <div id="sounds" role="tabpanel" hidden>
+    <div class="record"><span data-ico="music"></span><div><h3>航拍中国　·　王备</h3><span id="musicStatus"></span></div><kbd>N</kbd></div>
+    <div id="trackList" role="group" aria-label="航拍中国配乐，按顺序循环播放"></div>
+    <div class="setting"><label for="volume">音乐音量</label><output id="volumeLabel" for="volume">65%</output></div>
+    <input type="range" id="volume" min="0" max="100" step="1" value="65">
+    <button id="ambience" aria-pressed="false"><span data-ico="mute"></span><span>风声、水流与鸟鸣</span><strong>关闭</strong></button>
+    <p>按 N 播放或暂停音乐。六首配乐按顺序循环，结尾钢琴播完后回到 Intro。</p>
+   </div>
+   <div id="credits" role="tabpanel" hidden>
+    <h3>飞越九寨沟</h3>
+    <p>探索四川阿坝九寨沟沟口、树正沟、日则沟和则查洼沟。山势来自约 30 米分辨率的高程数据，湖岸参考公开地图。近岸、水下地貌、植被、栈道、瀑布和双层游客中心和停靠车辆为艺术化重建，季节、光照和天气均为模拟。海拔与航向仅供体验。</p>
+    <p><a href="https://www.jiuzhai.com/about/scenic-spot" target="_blank" rel="noopener noreferrer">九寨沟管理局 · 景点资料</a>　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 贡献者</a>　<a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener noreferrer">Copernicus DEM</a></p>
+    <p>实景天空与地表材质来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a>，按 CC0 许可使用。使用 Three.js 与 WebGL 2 实时渲染。</p>
+    <p>配乐选自王备《航拍中国》。地图、地形、航向与飞行轨迹仅供本场景内游览。</p>
+    <p class="license" lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA&#59; all rights reserved.</p>
+    <a class="licenses" href="sources.html" target="_blank" rel="noopener">查看素材与许可</a>
+   </div>
+ </dialog>
+</main>
+</body></html>
