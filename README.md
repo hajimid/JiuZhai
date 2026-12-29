@@ -94,3 +94,7 @@ npm run standalone
 山体参考 [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/)，湖岸、公路和部分步道参考 [OpenStreetMap](https://www.openstreetmap.org/copyright)。水岸细节、林相、瀑布、路面及游客设施均有艺术化重建。入口字标由提供的照片描摹并校准轮廓。原图存在虚焦，笔画细节为近似还原。
 
 项目附带处理后的地理数据 `dist/assets/valley.json`，相关矢量数据按 ODbL 1.0 提供。高程署名、纹理清单、资料链接、字体和 Three.js 的许可见 [场景与素材来源](dist/sources.html)。
+
+## 许可证
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。音乐、字体、地理数据、纹理等素材及第三方代码按各自的授权条件使用。已列明的来源和许可见[场景与素材来源](dist/sources.html)。
